@@ -14,7 +14,8 @@ export default function handler(req, res) {
 
   const results = toolCalls.map((tc) => {
     const toolName = tc.function?.name;
-    const args = tc.function?.arguments ? JSON.parse(tc.function.arguments) : {};
+    const rawArgs = tc.function?.arguments;
+    const args = typeof rawArgs === 'string' ? JSON.parse(rawArgs) : (rawArgs || {});
     let result;
 
     switch (toolName) {
